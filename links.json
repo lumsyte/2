@@ -1,0 +1,23 @@
+[
+  {
+    "category": "优质服务商推荐",
+    "items": [
+      {"title": "服务商A", "href": "https://example.com", "desc": "专业电商服务", "thumb": "https://via.placeholder.com/200x120?text=服务商A"},
+      {"title": "服务商B", "href": "https://example.com", "desc": "高效物流", "thumb": "https://via.placeholder.com/200x120?text=服务商B"}
+    ]
+  },
+  {
+    "category": "软件工具合集",
+    "items": [
+      {"title": "工具X", "href": "https://example.com", "desc": "实用办公工具", "thumb": "https://via.placeholder.com/200x120?text=工具X"},
+      {"title": "工具Y", "href": "https://example.com", "desc": "AI助手", "thumb": "https://via.placeholder.com/200x120?text=工具Y"}
+    ]
+  },
+  {
+    "category": "AI工具箱",
+    "items": [
+      {"title": "AI工具1", "href": "https://example.com", "desc": "生成内容", "thumb": "https://via.placeholder.com/200x120?text=AI1"},
+      {"title": "AI工具2", "href": "https://example.com", "desc": "数据分析", "thumb": "https://via.placeholder.com/200x120?text=AI2"}
+    ]
+  }
+]

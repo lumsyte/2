@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>导航聚合页示例</title>
+<style>
+body { font-family: Arial; margin:0; background:#f4f4f4; }
+header { background:#ff5722; color:white; padding:15px; text-align:center; }
+nav { display:flex; justify-content:center; flex-wrap:wrap; background:#fff; padding:10px 0; box-shadow:0 2px 4px rgba(0,0,0,0.1);}
+nav button { background:#eee; border:none; padding:10px 15px; margin:5px; border-radius:5px; cursor:pointer; font-size:14px; }
+nav button.active { background:#ff5722; color:white; }
+.container { max-width:1200px; margin:20px auto; display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:20px; }
+.card { background:white; border-radius:8px; overflow:hidden; box-shadow:0 2px 5px rgba(0,0,0,0.1); text-decoration:none; color:black; display:block; transition: transform 0.2s; }
+.card:hover { transform:scale(1.02); }
+.card img { width:100%; display:block; }
+.card h3 { margin:10px; font-size:16px; }
+.card p { margin:0 10px 10px 10px; color:#666; font-size:14px; }
+footer { text-align:center; padding:15px; color:#888; margin-top:30px; }
+@media(max-width:600px){ nav button { font-size:12px; padding:8px 10px; } }
+</style>
+</head>
+<body>
+
+<header><h1>导航聚合页示例</h1></header>
+
+<nav id="categoryMenu"></nav>
+
+<div class="container" id="linkContainer"></div>
+
+<footer>&copy; 2026 导航聚合页</footer>
+
+<script>
+let categories = [];
+const container = document.getElementById('linkContainer');
+const categoryMenu = document.getElementById('categoryMenu');
+
+// 加载 JSON 数据
+fetch('links.json')
+  .then(res => res.json())
+  .then(data => {
+    categories = data;
+    initMenu();
+    showCategory(categories[0].category);
+  });
+
+// 初始化分类菜单
+function initMenu(){
+    categoryMenu.innerHTML = '';
+    categories.forEach(cat=>{
+        const btn = document.createElement('button');
+        btn.textContent = cat.category;
+        if(cat === categories[0]) btn.classList.add('active');
+        btn.onclick = ()=>{
+            document.querySelectorAll('#categoryMenu button').forEach(b=>b.classList.remove('active'));
+            btn.classList.add('active');
+            showCategory(cat.category);
+        };
+        categoryMenu.appendChild(btn);
+    });
+}
+
+// 显示当前分类下链接
+function showCategory(category){
+    container.innerHTML = '';
+    const catData = categories.find(c=>c.category===category);
+    if(!catData) return;
+    catData.items.forEach(item=>{
+        const card = document.createElement('a');
+        card.className='card';
+        card.href=item.href;
+        card.target="_blank";
+        card.innerHTML=`<img src="${item.thumb}" alt="${item.title}"><h3>${item.title}</h3><p>${item.desc}</p>`;
+        container.appendChild(card);
+    });
+}
+</script>
+
+</body>
+</html>
